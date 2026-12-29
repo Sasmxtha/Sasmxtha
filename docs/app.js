@@ -43,7 +43,9 @@
     return [x,y,z];
   }
   function shape(mode,i,j) {
-    const u = TAU*i/U, v = TAU*j/V;
+    const openSurface=mode>=3 && mode<=6;
+    const u = TAU*i/(openSurface ? U-1 : U);
+    const v = TAU*j/((mode===0 || mode===7) ? V : V-1);
     if (mode === 0 || mode === 7) return knot(u,v);
     if (mode === 1 || mode === 2) return globe(u,v,mode);
     if (mode === 4) return hand(u,v);
@@ -94,7 +96,7 @@
         const p=projected[i][j];
         if (i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
       }
-      if (m<=2 && n<=2) ctx.closePath();
+      if ((m<=2 || m===7) && (n<=2 || n===7)) ctx.closePath();
       ctx.stroke();
     }
     ctx.globalAlpha=.29;
@@ -104,7 +106,8 @@
         const p=projected[i][j];
         if (j===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
       }
-      ctx.closePath(); ctx.stroke();
+      if ((m===0 || m===7) && (n===0 || n===7)) ctx.closePath();
+      ctx.stroke();
     }
     ctx.fillStyle=colors[t<.5?m:n]; ctx.globalAlpha=.9;
     for (let i=0;i<U;i+=6) {

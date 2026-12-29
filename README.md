@@ -4,7 +4,7 @@
 
 ## Interactive portfolio
 
-The [scroll-driven portfolio](docs/index.html) includes a rotating 3D visual, animated project scenes and a [short motion reel](docs/media/motion-study.mp4).
+Visit the [interactive portfolio](https://sasmxtha.github.io/Sasmxtha/) for a rotating 3D visual, scroll-driven project scenes and a [short motion reel](docs/media/motion-study.mp4).
 
 ## About
 

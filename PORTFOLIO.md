@@ -2,6 +2,8 @@
 
 The static website lives in `docs/`. Open `docs/index.html` in a browser to preview it locally. The site uses plain HTML, CSS and JavaScript and has no external dependencies.
 
+The published site is at https://sasmxtha.github.io/Sasmxtha/.
+
 For a local HTTP preview, run this command from the profile folder.
 
 ```powershell
