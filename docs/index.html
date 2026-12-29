@@ -3,70 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sasmitha's selected work in applied AI, robotics and software.">
+  <meta name="description" content="Sasmitha's portfolio of applied AI, robotics and software work.">
   <meta name="theme-color" content="#0a101b">
-  <title>Sasmitha — Selected work</title>
+  <title>Sasmitha — Portfolio</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <canvas id="visual" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="brand" href="#home"><span class="mark">S/</span> Sasmitha</a>
+    <a class="brand" href="#about"><span class="mark">S/</span> Sasmitha</a>
     <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#work">Highlights</a>
       <a href="https://github.com/Sasmxtha">GitHub ↗</a>
       <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
     </nav>
   </header>
   <main>
-    <section class="hero" id="home">
+    <section class="hero" id="about" aria-labelledby="about-title">
       <div class="hero-heading">
-        <p class="eyebrow">Sasmitha / Portfolio</p>
-        <h1>Intelligence in motion.</h1>
-        <p class="intro">Applied AI, robotics and software.</p>
+        <p class="eyebrow">About me</p>
+        <h1 id="about-title">Hi, I'm Sasmitha.</h1>
+        <p class="intro">I'm a B.Tech AI and Data Science student exploring computer vision, machine learning and robotics. I enjoy turning research ideas into useful software.</p>
       </div>
       <div class="hero-stage" id="hero-stage" aria-hidden="true"></div>
       <div class="hero-actions">
-        <a class="primary" href="#work">Explore selected work ↓</a>
+        <a class="primary" href="#work">See highlights ↓</a>
         <button class="quiet" id="reel-open" type="button">Watch motion reel ▷</button>
       </div>
     </section>
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="work-heading">
-        <p class="eyebrow">Portfolio / Highlights</p>
-        <h2 id="work-title">Selected work</h2>
-      </div>
-      <div class="work-grid">
-        <div class="project-info">
-          <div class="tabs" role="tablist" aria-label="Selected projects">
-            <button type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="project-panel" data-project="0">GTN</button>
-            <button type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="1">Beam PINN</button>
-            <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="2">Hand Exo</button>
-            <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="3">EVA</button>
-          </div>
-          <div id="project-panel" class="project-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-            <p class="eyebrow" id="project-category">Computer vision / Engineering</p>
-            <h3 id="project-title">GTN · Dime Scan</h3>
-            <p id="project-description">An AI-assisted workflow for digitizing dimensions from engineering drawings, reviewing detections and exporting inspection reports.</p>
-            <a id="project-link" class="project-link" hidden>View repository ↗</a>
-          </div>
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">A few highlights</h2>
         </div>
-        <div class="stage-wrap">
-          <div class="work-stage" id="work-stage" aria-hidden="true"></div>
-          <p class="stage-caption" aria-hidden="true">Procedural 3D study</p>
-        </div>
+        <div class="work-stage" id="work-stage" aria-hidden="true"></div>
       </div>
+      <div class="cards">
+        <article class="card" data-visual="0">
+          <p class="eyebrow">Computer vision / Engineering</p>
+          <h3>GTN · Dime Scan</h3>
+          <p>AI-assisted digitization of engineering drawings, with dimension review and inspection reports.</p>
+        </article>
+        <article class="card" data-visual="1">
+          <p class="eyebrow">Scientific machine learning</p>
+          <h3>Beam Elasticity PINN</h3>
+          <p>Physics-informed neural networks for structural mechanics.</p>
+          <a href="https://github.com/Sasmxtha/beam-elasticity-pinn">View repository ↗</a>
+        </article>
+        <article class="card" data-visual="2">
+          <p class="eyebrow">Robotics / Rehabilitation</p>
+          <h3>Hand Exo</h3>
+          <p>A gesture-controlled rehabilitation game combining a robotic glove with movement analytics.</p>
+          <a href="https://github.com/Sasmxtha/hand_exo">View repository ↗</a>
+        </article>
+        <article class="card" data-visual="3">
+          <p class="eyebrow">Desktop software / Interaction</p>
+          <h3>EVA</h3>
+          <p>A Windows companion with focus timers, voice commands and timestamped Word notes.</p>
+          <a href="https://github.com/Sasmxtha/EVA">View repository ↗</a>
+        </article>
+      </div>
+      <footer class="foot"><a href="https://github.com/Sasmxtha">More work on GitHub ↗</a></footer>
     </section>
-    <footer class="about" id="about">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2>Sasmitha</h2>
-      </div>
-      <p>B.Tech AI and Data Science student exploring machine learning, computer vision and robotics.</p>
-      <a class="project-link" href="https://github.com/Sasmxtha">GitHub profile ↗</a>
-    </footer>
   </main>
   <dialog id="reel" aria-labelledby="reel-title">
     <div class="dialog-head">
