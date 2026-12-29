@@ -1,48 +1,46 @@
-// Exercise the scene renderer without a browser or external dependencies.
-const fs = require("node:fs");
-const path = require("node:path");
-const vm = require("node:vm");
-const assert = require("node:assert/strict");
-const source = fs.readFileSync(path.join(__dirname,"../docs/app.js"),"utf8");
-
+// Test scene rendering, project selection and reduced motion without dependencies.
+const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
+const assert=require("node:assert/strict");
+const source=fs.readFileSync(path.join(__dirname,"../docs/app.js"),"utf8");
 function test(width,height,reduced) {
-  let draws=0, queue=[], events={}, clicks={};
-  const finite=(...args) => assert(args.every(Number.isFinite),"Non-finite canvas coordinate");
-  const ctx={
-    setTransform:finite, clearRect:finite, beginPath(){}, closePath(){},
-    moveTo:finite, lineTo:finite, arc:finite, fill(){}, stroke(){ draws++; }
-  };
-  const scenes=Array.from({length:8},(_,i) => ({
-    offsetTop:i*height, classList:{add(){}}
-  }));
-  const canvas={getContext:() => ctx};
-  const toggle={addEventListener:(name,fn) => {clicks.toggle=fn;},setAttribute(){}};
-  const dialog={showModal(){this.open=true;},close(){this.open=false; clicks.close?.();},
-    addEventListener:(name,fn) => {clicks.close=fn;}};
-  const video={play:() => Promise.resolve(),pause(){}};
-  const open={addEventListener:(name,fn) => {clicks.open=fn;}};
-  const close={addEventListener:(name,fn) => {clicks.closeButton=fn;}};
-  const elements={"#visual":canvas,"#motion-toggle":toggle,"#reel":dialog,
-    "#reel-video":video,"#reel-open":open,"#reel-close":close};
-  const document={hidden:false,documentElement:{classList:{add(){},toggle(){}}},
-    querySelector:s => elements[s],querySelectorAll:() => scenes,addEventListener(){}};
-  const window={innerWidth:width,innerHeight:height,devicePixelRatio:1,scrollY:0,
-    matchMedia:() => ({matches:reduced,addEventListener(){}}),
-    addEventListener:(name,fn) => {events[name]=fn;}};
-  const sandbox={document,window,requestAnimationFrame:fn => {queue.push(fn);return queue.length;}};
-  vm.runInNewContext(source,sandbox);
-  const tick=t => {const fn=queue.shift(); assert(fn,"Missing frame"); fn(t);};
+  let queue=[], events={}, scroll=0, strokes=0;
+  const finite=(...xs)=>assert(xs.every(Number.isFinite),"Invalid canvas coordinate");
+  const ctx={setTransform:finite,clearRect:finite,beginPath(){},closePath(){},
+    moveTo:finite,lineTo:finite,stroke(){strokes++;}};
+  const element=()=>({attrs:{},events:{},setAttribute(k,v){this.attrs[k]=v;},
+    removeAttribute(k){delete this.attrs[k];},addEventListener(k,f){this.events[k]=f;},
+    focus(){},textContent:""});
+  const tabs=Array.from({length:4},(_,i)=>({...element(),id:"tab-"+i}));
+  const stage=(top,left,w,h)=>({getBoundingClientRect:()=>({top:top-scroll,left,width:w,height:h})});
+  const els={"#visual":{getContext:()=>ctx},"#hero-stage":stage(height*.3,width*.25,width*.5,height*.34),
+    "#work-stage":stage(height*1.3,width*.5,width*.4,height*.4),
+    "#project-panel":element(),"#project-title":element(),"#project-category":element(),
+    "#project-description":element(),"#project-link":element(),"#motion-toggle":element(),
+    "#reel":{...element(),showModal(){this.open=true;},close(){this.open=false;this.events.close();}},
+    "#reel-video":{play:()=>Promise.resolve(),pause(){}},
+    "#reel-open":element(),"#reel-close":element()};
+  const document={hidden:false,documentElement:{classList:{toggle(){}}},
+    querySelector:s=>els[s],querySelectorAll:()=>tabs,addEventListener(){}};
+  const window={innerWidth:width,innerHeight:height,devicePixelRatio:1,
+    get scrollY(){return scroll;},matchMedia:()=>({matches:reduced,addEventListener(){}}),
+    addEventListener:(k,f)=>{events[k]=f;}};
+  vm.runInNewContext(source,{document,window,performance:{now:()=>1000},
+    requestAnimationFrame:f=>{queue.push(f);return queue.length;}});
+  const tick=t=>{const f=queue.shift();assert(f,"Missing frame");f(t);};
   tick(0);
-  for(let i=0;i<8;i++) {
-    window.scrollY=i*height; events.scroll(); tick((i+1)*50);
-    window.scrollY=i*height+height*.5; events.scroll(); tick((i+1)*50+25);
+  scroll=height; events.scroll(); tick(50);
+  for(let i=0;i<4;i++) {
+    tabs[i].events.click(); tick(1100+i*50);
+    assert.equal(tabs[i].attrs["aria-selected"],"true");
+    assert(els["#project-title"].textContent);
   }
-  clicks.toggle(); tick(500);
-  clicks.open(); assert(dialog.open);
-  clicks.closeButton(); assert(!dialog.open);
-  assert(draws>0);
+  tabs[3].events.keydown({key:"Home",preventDefault(){}});
+  tick(1500); assert.equal(els["#project-title"].textContent,"GTN · Dime Scan");
+  assert.equal(els["#project-link"].hidden,true);
+  els["#motion-toggle"].events.click(); tick(1600);
+  els["#reel-open"].events.click(); assert(els["#reel"].open);
+  els["#reel-close"].events.click(); assert(!els["#reel"].open);
+  assert(strokes>0);
 }
-test(1440,900,false);
-test(390,844,false);
-test(1280,720,true);
+test(1440,900,false); test(390,844,false); test(1280,720,true);
 console.log("Portfolio scene tests passed.");

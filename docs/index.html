@@ -3,92 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sasmitha's portfolio of AI, robotics and software projects.">
+  <meta name="description" content="Sasmitha's selected work in applied AI, robotics and software.">
   <meta name="theme-color" content="#0a101b">
-  <title>Sasmitha — AI &amp; Data Science</title>
+  <title>Sasmitha — Selected work</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <canvas id="visual" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Sasmitha, home"><span class="mark">S/</span> Sasmitha</a>
+    <a class="brand" href="#home"><span class="mark">S/</span> Sasmitha</a>
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#about">About</a>
-      <a href="https://github.com/Sasmxtha">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/Sasmxtha">GitHub ↗</a>
       <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
     </nav>
   </header>
   <main>
-    <section class="scene hero" id="home" data-scene="0">
+    <section class="hero" id="home">
       <div class="hero-heading">
         <p class="eyebrow">Sasmitha / Portfolio</p>
         <h1>Intelligence in motion.</h1>
-        <p class="intro">AI, robotics and software built around real problems.</p>
+        <p class="intro">Applied AI, robotics and software.</p>
       </div>
+      <div class="hero-stage" id="hero-stage" aria-hidden="true"></div>
       <div class="hero-actions">
-        <a class="primary" href="#work">Explore work <span aria-hidden="true">↓</span></a>
-        <button class="quiet" id="reel-open" type="button">Watch motion reel <span aria-hidden="true">▷</span></button>
-      </div>
-      <p class="visual-caption" aria-hidden="true">01 / Procedural study</p>
-    </section>
-    <section class="scene chapter" id="work" data-scene="1">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 01</p>
-        <h2>EVA</h2>
-        <p>A Windows desktop companion with focus timers, voice commands and timestamped Word notes.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/EVA">View repository <span aria-hidden="true">↗</span></a>
+        <a class="primary" href="#work">Explore selected work ↓</a>
+        <button class="quiet" id="reel-open" type="button">Watch motion reel ▷</button>
       </div>
     </section>
-    <section class="scene chapter reverse" data-scene="2">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 02</p>
-        <h2>PathSeeker</h2>
-        <p>AI-powered travel discovery and trip planning for India.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/PathSeeker">View repository <span aria-hidden="true">↗</span></a>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <p class="eyebrow">Portfolio / Highlights</p>
+        <h2 id="work-title">Selected work</h2>
+      </div>
+      <div class="work-grid">
+        <div class="project-info">
+          <div class="tabs" role="tablist" aria-label="Selected projects">
+            <button type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="project-panel" data-project="0">GTN</button>
+            <button type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="1">Beam PINN</button>
+            <button type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="2">Hand Exo</button>
+            <button type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="project-panel" tabindex="-1" data-project="3">EVA</button>
+          </div>
+          <div id="project-panel" class="project-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+            <p class="eyebrow" id="project-category">Computer vision / Engineering</p>
+            <h3 id="project-title">GTN · Dime Scan</h3>
+            <p id="project-description">An AI-assisted workflow for digitizing dimensions from engineering drawings, reviewing detections and exporting inspection reports.</p>
+            <a id="project-link" class="project-link" hidden>View repository ↗</a>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <div class="work-stage" id="work-stage" aria-hidden="true"></div>
+          <p class="stage-caption" aria-hidden="true">Procedural 3D study</p>
+        </div>
       </div>
     </section>
-    <section class="scene chapter" data-scene="3">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 03</p>
-        <h2>Fake News Detection</h2>
-        <p>Hybrid embedding fusion using the SAFE framework and a performance-efficiency index.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/fake_news_detection">View repository <span aria-hidden="true">↗</span></a>
+    <footer class="about" id="about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Sasmitha</h2>
       </div>
-    </section>
-    <section class="scene chapter reverse" data-scene="4">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 04</p>
-        <h2>Hand Exo</h2>
-        <p>A gesture-controlled rehabilitation game with a robotic glove and analytics.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/hand_exo">View repository <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="scene chapter" data-scene="5">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 05</p>
-        <h2>AGCR</h2>
-        <p>A safety-aware autonomous lawn mowing robot.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/Autonomous_Grass_Cutting_Robot_-AGCR-">View repository <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="scene chapter reverse" data-scene="6">
-      <div class="copy">
-        <p class="eyebrow">Selected work / 06</p>
-        <h2>NeuroTraffic</h2>
-        <p>Explore the NeuroTraffic project and its implementation on GitHub.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha/NeuroTraffic">View repository <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="scene chapter about" id="about" data-scene="7">
-      <div class="copy">
-        <p class="eyebrow">About / Sasmitha</p>
-        <h2>Building at the intersection.</h2>
-        <p>I'm a B.Tech AI and Data Science student exploring machine learning, computer vision, robotics and software development.</p>
-        <a class="project-link" href="https://github.com/Sasmxtha">Visit GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+      <p>B.Tech AI and Data Science student exploring machine learning, computer vision and robotics.</p>
+      <a class="project-link" href="https://github.com/Sasmxtha">GitHub profile ↗</a>
+    </footer>
   </main>
   <dialog id="reel" aria-labelledby="reel-title">
     <div class="dialog-head">
