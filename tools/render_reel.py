@@ -5,7 +5,7 @@ import av
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "media" / "motion-reel-original.mp4"
+OUT = ROOT / "docs" / "media" / "motion-study.mp4"
 U, V, FPS, SECONDS = 72, 12, 24, 14
 TAU = math.tau
 PROJECTS = [
