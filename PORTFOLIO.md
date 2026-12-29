@@ -14,6 +14,6 @@ Then open `http://localhost:8765`.
 
 The central canvas visual rotates and changes shape as the visitor scrolls. The motion control in the navigation pauses the animation. The site also respects the operating system's reduced-motion preference.
 
-The silent video is stored at `docs/media/motion-study.mp4`. To regenerate it, install Pillow and PyAV, then run `python tools/render_reel.py`.
+The original silent video is stored at `docs/media/motion-reel-original.mp4`. To regenerate it, install Pillow and PyAV, then run `python tools/render_reel.py`.
 
 To host the site using GitHub Pages, select the `main` branch and `/docs` folder in the repository's Pages settings.

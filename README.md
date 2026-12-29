@@ -6,7 +6,7 @@
 
 **[Explore the interactive portfolio ↗](https://sasmxtha.github.io/Sasmxtha/)**
 
-The portfolio features compact project highlights and a [14-second motion reel](docs/media/motion-study.mp4).
+The portfolio features compact project highlights and the [original 14-second motion reel](docs/media/motion-reel-original.mp4).
 
 | Project | Focus |
 | --- | --- |
