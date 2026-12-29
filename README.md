@@ -1,77 +1,56 @@
 <p align="center">
-  <img src="assets/profile-banner.gif" alt="Sasmxtha, AI and Data Science student, with an orbiting Eva kitten" width="100%">
+  <img src="assets/profile-banner.gif" alt="Sasmitha, AI and Data Science student. Machine learning, robotics and software." width="100%">
 </p>
 
-<h1 align="center">Hi, I'm Sasmitha ✨</h1>
+## About
 
-<p align="center">
-  B.Tech AI &amp; Data Science student · Robotics enthusiast · Creative technologist
-</p>
+I'm Sasmitha, a B.Tech AI and Data Science student exploring machine learning, computer vision, robotics, and software development. My projects range from applied AI experiments to interactive desktop and web applications.
 
-<p align="center">
-  I like building intelligent systems that feel useful, approachable, and a little playful.
-</p>
-
----
-
-## About me
-
-I'm exploring machine learning, deep learning, robotics, and modern web development through hands-on projects. I enjoy taking an idea from an experiment to a working interface.
-
-- 🌱 Currently learning more about applied AI and intelligent systems
-- 🤖 Interested in robotics, computer vision, and human–computer interaction
-- 🎨 I enjoy adding thoughtful visuals to technical projects
-- 💬 Find me here on GitHub to explore my work
-
-## Featured projects
+## Selected projects
 
 <table>
   <tr>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/EVA"><img src="assets/eva.png" alt="EVA desktop companion"></a><br>
+      <a href="https://github.com/Sasmxtha/EVA"><img src="assets/eva.png" alt="EVA"></a><br>
       <strong><a href="https://github.com/Sasmxtha/EVA">EVA</a></strong><br>
-      A Windows kitten companion with focus timers, voice commands, and timestamped notes.
+      Windows desktop companion with focus timers, voice commands, and timestamped notes.
     </td>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/PathSeeker"><img src="assets/pathseeker.png" alt="PathSeeker travel planner"></a><br>
+      <a href="https://github.com/Sasmxtha/PathSeeker"><img src="assets/pathseeker.png" alt="PathSeeker"></a><br>
       <strong><a href="https://github.com/Sasmxtha/PathSeeker">PathSeeker</a></strong><br>
       AI-powered travel discovery and trip planning for India.
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/fake_news_detection"><img src="assets/fake-news.png" alt="Fake news detection project"></a><br>
+      <a href="https://github.com/Sasmxtha/fake_news_detection"><img src="assets/fake-news.png" alt="Fake News Detection"></a><br>
       <strong><a href="https://github.com/Sasmxtha/fake_news_detection">Fake News Detection</a></strong><br>
       Hybrid embedding fusion with the SAFE framework and a performance-efficiency index.
     </td>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/hand_exo"><img src="assets/hand-exo.png" alt="Hand Exo rehabilitation project"></a><br>
+      <a href="https://github.com/Sasmxtha/hand_exo"><img src="assets/hand-exo.png" alt="Hand Exo"></a><br>
       <strong><a href="https://github.com/Sasmxtha/hand_exo">Hand Exo</a></strong><br>
       Gesture-controlled rehabilitation game with a robotic glove and analytics.
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/Autonomous_Grass_Cutting_Robot_-AGCR-"><img src="assets/agcr.png" alt="Autonomous grass cutting robot"></a><br>
+      <a href="https://github.com/Sasmxtha/Autonomous_Grass_Cutting_Robot_-AGCR-"><img src="assets/agcr.png" alt="AGCR"></a><br>
       <strong><a href="https://github.com/Sasmxtha/Autonomous_Grass_Cutting_Robot_-AGCR-">AGCR</a></strong><br>
-      A safety-aware autonomous lawn mowing robot.
+      Safety-aware autonomous lawn mowing robot.
     </td>
     <td width="50%">
-      <a href="https://github.com/Sasmxtha/NeuroTraffic"><img src="assets/neurotraffic.png" alt="NeuroTraffic project"></a><br>
+      <a href="https://github.com/Sasmxtha/NeuroTraffic"><img src="assets/neurotraffic.png" alt="NeuroTraffic"></a><br>
       <strong><a href="https://github.com/Sasmxtha/NeuroTraffic">NeuroTraffic</a></strong><br>
-      Explore the NeuroTraffic repository for the project details.
+      <a href="https://github.com/Sasmxtha/NeuroTraffic">View the project repository</a>.
     </td>
   </tr>
 </table>
 
-## Tools and interests
+## Technical interests
 
-**Languages** · Python · JavaScript · TypeScript · HTML &amp; CSS
+**Areas** — Machine learning, deep learning, computer vision, robotics, web development
 
-**Focus areas** · Machine learning · Deep learning · Computer vision · Robotics · Web development
+**Languages** — Python, JavaScript, TypeScript, HTML, CSS, SQL
 
-**Working with** · Git · GitHub · SQL
-
----
-
-<p align="center">Thanks for visiting my corner of GitHub 🌙</p>
+**Tools** — Git, GitHub
