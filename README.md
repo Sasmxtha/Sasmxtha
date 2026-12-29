@@ -2,6 +2,10 @@
   <img src="assets/profile-banner.gif" alt="Sasmitha, AI and Data Science student. Machine learning, robotics and software." width="100%">
 </p>
 
+## Interactive portfolio
+
+The [scroll-driven portfolio](docs/index.html) includes a rotating 3D visual, animated project scenes and a [short motion reel](docs/media/motion-study.mp4).
+
 ## About
 
 I'm Sasmitha, a B.Tech AI and Data Science student exploring machine learning, computer vision, robotics, and software development. My projects range from applied AI experiments to interactive desktop and web applications.

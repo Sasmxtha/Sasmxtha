@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sasmitha's portfolio of AI, robotics and software projects.">
+  <meta name="theme-color" content="#0a101b">
+  <title>Sasmitha — AI &amp; Data Science</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="visual" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Sasmitha, home"><span class="mark">S/</span> Sasmitha</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/Sasmxtha">GitHub <span aria-hidden="true">↗</span></a>
+      <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+    </nav>
+  </header>
+  <main>
+    <section class="scene hero" id="home" data-scene="0">
+      <div class="hero-heading">
+        <p class="eyebrow">Sasmitha / Portfolio</p>
+        <h1>Intelligence in motion.</h1>
+        <p class="intro">AI, robotics and software built around real problems.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="primary" href="#work">Explore work <span aria-hidden="true">↓</span></a>
+        <button class="quiet" id="reel-open" type="button">Watch motion reel <span aria-hidden="true">▷</span></button>
+      </div>
+      <p class="visual-caption" aria-hidden="true">01 / Procedural study</p>
+    </section>
+    <section class="scene chapter" id="work" data-scene="1">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 01</p>
+        <h2>EVA</h2>
+        <p>A Windows desktop companion with focus timers, voice commands and timestamped Word notes.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/EVA">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter reverse" data-scene="2">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 02</p>
+        <h2>PathSeeker</h2>
+        <p>AI-powered travel discovery and trip planning for India.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/PathSeeker">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter" data-scene="3">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 03</p>
+        <h2>Fake News Detection</h2>
+        <p>Hybrid embedding fusion using the SAFE framework and a performance-efficiency index.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/fake_news_detection">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter reverse" data-scene="4">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 04</p>
+        <h2>Hand Exo</h2>
+        <p>A gesture-controlled rehabilitation game with a robotic glove and analytics.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/hand_exo">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter" data-scene="5">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 05</p>
+        <h2>AGCR</h2>
+        <p>A safety-aware autonomous lawn mowing robot.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/Autonomous_Grass_Cutting_Robot_-AGCR-">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter reverse" data-scene="6">
+      <div class="copy">
+        <p class="eyebrow">Selected work / 06</p>
+        <h2>NeuroTraffic</h2>
+        <p>Explore the NeuroTraffic project and its implementation on GitHub.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha/NeuroTraffic">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="scene chapter about" id="about" data-scene="7">
+      <div class="copy">
+        <p class="eyebrow">About / Sasmitha</p>
+        <h2>Building at the intersection.</h2>
+        <p>I'm a B.Tech AI and Data Science student exploring machine learning, computer vision, robotics and software development.</p>
+        <a class="project-link" href="https://github.com/Sasmxtha">Visit GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <dialog id="reel" aria-labelledby="reel-title">
+    <div class="dialog-head">
+      <h2 id="reel-title">Motion study</h2>
+      <button class="quiet" id="reel-close" type="button">Close</button>
+    </div>
+    <video id="reel-video" controls playsinline preload="none" src="media/motion-study.mp4">
+      Your browser does not support video playback.
+    </video>
+  </dialog>
+</body>
+</html>
