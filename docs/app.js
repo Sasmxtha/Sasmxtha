@@ -65,6 +65,7 @@
     const motion=!(paused || reduced.matches);
     const progress=clamp((window.scrollY-start)/distance,0,1);
     const t=motion?ease(progress):(progress>=.5?1:0);
+    if (t<.03) return;
     const cx=mix(a[0],b[0],t),cy=mix(a[1],b[1],t),size=mix(a[2],b[2],t);
     const fade=clamp((height+size-cy)/(size||1),0,1)*clamp((cy+size)/(size||1),0,1);
     if (!fade || !size) return;
@@ -119,23 +120,37 @@
     card.addEventListener("pointerenter",()=>highlight(i));
     card.addEventListener("focusin",()=>highlight(i));
   });
+  const inline=document.querySelector("#inline-reel");
+  const playInline=()=>{ inline.play().catch(()=>{}); };
   const toggle=document.querySelector("#motion-toggle");
   toggle.addEventListener("click",()=>{
     paused=!paused; document.documentElement.classList.toggle("motion-paused",paused);
     toggle.setAttribute("aria-pressed",String(paused));
     toggle.setAttribute("aria-label",paused?"Resume animation":"Pause animation");
     toggle.title=paused?"Resume animation":"Pause animation";
-    toggle.textContent=paused?"▶":"Ⅱ"; request();
+    toggle.textContent=paused?"▶":"Ⅱ";
+    if (paused) inline.pause(); else if (!reduced.matches) playInline();
+    request();
   });
   const dialog=document.querySelector("#reel"),video=document.querySelector("#reel-video");
+  let resumeInline=false;
   document.querySelector("#reel-open").addEventListener("click",()=>{
-    dialog.showModal(); video.play().catch(()=>{});
+    resumeInline=!inline.paused;
+    inline.pause();
+    dialog.showModal(); video.currentTime=inline.currentTime; video.play().catch(()=>{});
   });
   document.querySelector("#reel-close").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",()=>{video.pause();video.currentTime=0;});
+  dialog.addEventListener("close",()=>{
+    video.pause();video.currentTime=0;
+    if (resumeInline && !paused && !reduced.matches) playInline();
+  });
   window.addEventListener("resize",()=>{resize();request();},{passive:true});
   window.addEventListener("scroll",request,{passive:true});
   document.addEventListener("visibilitychange",()=>{if (!document.hidden) request();});
-  reduced.addEventListener("change",request);
+  reduced.addEventListener("change",()=>{
+    if (reduced.matches) inline.pause(); else if (!paused) playInline();
+    request();
+  });
   resize(); request();
+  if (!reduced.matches) playInline();
 })();

@@ -15,6 +15,7 @@ function test(width,height,reduced) {
     "#work-stage":stage(height*.9,width*.75,120,90),"#motion-toggle":element(),
     "#reel":{...element(),showModal(){this.open=true;},close(){this.open=false;this.events.close();}},
     "#reel-video":{play:()=>Promise.resolve(),pause(){}},
+    "#inline-reel":{play:()=>Promise.resolve(),pause(){},paused:true,currentTime:0},
     "#reel-open":element(),"#reel-close":element()};
   const document={hidden:false,documentElement:{classList:{toggle(){}}},
     querySelector:s=>els[s],querySelectorAll:()=>cards,addEventListener(){}};
@@ -24,7 +25,7 @@ function test(width,height,reduced) {
     requestAnimationFrame:f=>{queue.push(f);return queue.length;}});
   const tick=t=>{const f=queue.shift();assert(f,"Missing frame");f(t);};
   tick(0);
-  scroll=height*.5;events.scroll();tick(50);
+  scroll=height*.8;events.scroll();tick(50);
   cards.forEach((card,i)=>{card.events.pointerenter();if(queue.length) tick(1100+i*100);});
   els["#motion-toggle"].events.click();tick(1600);
   assert.equal(els["#motion-toggle"].attrs["aria-pressed"],"true");
