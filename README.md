@@ -2,9 +2,9 @@
   <img src="assets/profile-banner.gif" alt="Sasmitha, AI and Data Science student. Machine learning, robotics and software." width="100%">
 </p>
 
-## Interactive portfolio
-
-The [scroll-driven portfolio](docs/index.html) includes a rotating 3D visual, animated project scenes and a [short motion reel](docs/media/motion-study.mp4).
+<p align="center">
+  <a href="https://sasmxtha.github.io/Sasmxtha/"><strong>Visit my portfolio ↗</strong></a>
+</p>
 
 ## About
 
